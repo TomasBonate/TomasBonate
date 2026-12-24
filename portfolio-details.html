@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-MZ">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Portfolio Details - DevFolio Bootstrap Template</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+  <title>Intervenções Técnicas | Tomás Armindo Bonate</title>
+  <meta name="description" content="Intervenções técnicas de Tomás Armindo Bonate em suporte, impressoras, servidores, redes e postos de trabalho.">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
@@ -42,35 +41,17 @@
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">DevFolio</h1>
+        <h1 class="sitename">Tomás Bonate</h1>
       </a>
 
-      <nav id="navmenu" class="navmenu">
+      <nav id="navmenu" class="navmenu" aria-label="Navegação principal">
         <ul>
-          <li><a href="#hero">Home<br></a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="index.html#hero">Início</a></li>
+          <li><a href="index.html#about">Sobre Mim</a></li>
+          <li><a href="index.html#services">Serviços</a></li>
+          <li><a href="index.html#portfolio">Portefólio</a></li>
+          <li><a href="index.html#percurso">Percurso</a></li>
+          <li><a href="index.html#contact">Contactos</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
@@ -83,11 +64,12 @@
     <!-- Page Title -->
     <div class="page-title" data-aos="fade">
       <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1 class="mb-2 mb-lg-0">Portfolio Details</h1>
+        <h1 class="mb-2 mb-lg-0">Intervenção Técnica</h1>
         <nav class="breadcrumbs">
           <ol>
-            <li><a href="index.html">Home</a></li>
-            <li class="current">Portfolio Details</li>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="index.html#portfolio">Portefólio</a></li>
+            <li class="current">Intervenção Técnica</li>
           </ol>
         </nav>
       </div>
@@ -96,102 +78,312 @@
     <!-- Portfolio Details Section -->
     <section id="portfolio-details" class="portfolio-details section">
 
-      <div class="container" data-aos="fade-up">
+      <!--
+        COMO ACRESCENTAR UMA INTERVENÇÃO
+        1. Copie um bloco <article class="detail-panel"> e dê-lhe um id único e um data-title.
+        2. Campos possíveis: Contexto, Objectivo, Diagnóstico, Procedimentos realizados,
+           Tecnologias e equipamentos, Resultado. Retire os que não estiverem documentados.
+        3. Acrescente a ligação na lista "Outras intervenções" e um cartão em index.html,
+           com o endereço portfolio-details.html?caso=ID.
 
-        <div class="portfolio-details-slider swiper init-swiper">
+        FOTOGRAFIAS (só imagens reais da intervenção, com autorização do cliente)
+        Coloque-as em assets/img/portfolio/ e insira, no início do artigo:
+
+        <div class="portfolio-details-slider swiper init-swiper mb-4">
           <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "navigation": {
-                "nextEl": ".swiper-button-next",
-                "prevEl": ".swiper-button-prev"
-              },
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              }
-            }
+            {"speed": 600, "slidesPerView": 1,
+             "navigation": {"nextEl": ".swiper-button-next", "prevEl": ".swiper-button-prev"},
+             "pagination": {"el": ".swiper-pagination", "type": "bullets", "clickable": true}}
           </script>
           <div class="swiper-wrapper align-items-center">
-
-            <div class="swiper-slide">
-              <img src="assets/img/portfolio/app-1.jpg" alt="">
-            </div>
-
-            <div class="swiper-slide">
-              <img src="assets/img/portfolio/product-1.jpg" alt="">
-            </div>
-
-            <div class="swiper-slide">
-              <img src="assets/img/portfolio/branding-1.jpg" alt="">
-            </div>
-
-            <div class="swiper-slide">
-              <img src="assets/img/portfolio/books-1.jpg" alt="">
-            </div>
-
+            <div class="swiper-slide"><img src="assets/img/portfolio/FICHEIRO.jpg" alt="Descrição da fotografia"></div>
           </div>
           <div class="swiper-button-prev"></div>
           <div class="swiper-button-next"></div>
           <div class="swiper-pagination"></div>
         </div>
+      -->
 
-        <div class="row justify-content-between gy-4 mt-4">
+      <div class="container" data-aos="fade-up" data-panels="caso">
 
-          <div class="col-lg-8" data-aos="fade-up">
-            <div class="portfolio-description">
-              <h2>This is an example of portfolio details</h2>
-              <p>
-                Autem ipsum nam porro corporis rerum. Quis eos dolorem eos itaque inventore commodi labore quia quia. Exercitationem repudiandae officiis neque suscipit non officia eaque itaque enim. Voluptatem officia accusantium nesciunt est omnis tempora consectetur dignissimos. Sequi nulla at esse enim cum deserunt eius.
-              </p>
-              <p>
-                Amet consequatur qui dolore veniam voluptatem voluptatem sit. Non aspernatur atque natus ut cum nam et. Praesentium error dolores rerum minus sequi quia veritatis eum. Eos et doloribus doloremque nesciunt molestiae laboriosam.
-              </p>
+        <article class="detail-panel" id="impressoras" data-title="Impressoras em rede: configuração e resolução de falhas">
+          <div class="row justify-content-between gy-4">
 
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <div>
-                  <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-                  <h3>Sara Wilsson</h3>
-                  <h4>Designer</h4>
-                </div>
+            <div class="col-lg-8">
+              <div class="portfolio-description">
+                <h2>Impressoras em rede: configuração e resolução de falhas</h2>
+                <h3>Contexto</h3>
+                <p>Durante Outubro de 2025 acompanhei o funcionamento das impressoras usadas por vários sectores, incluindo contabilidade e recursos humanos.</p>
+                <h3>Objectivo</h3>
+                <p>Garantir que os utilizadores conseguiam imprimir a partir dos seus computadores, através da rede.</p>
+                <h3>Diagnóstico</h3>
+                <ul>
+                  <li>Avaliação do estado das impressoras e acompanhamento do seu funcionamento</li>
+                  <li>Verificação dos cartuchos</li>
+                  <li>Verificação da configuração de rede, em particular do gateway</li>
+                </ul>
+                <h3>Procedimentos realizados</h3>
+                <ul>
+                  <li>Integração de impressoras na rede e ligação aos computadores</li>
+                  <li>Redefinição e fixação do gateway na impressora</li>
+                  <li>Instalação e configuração de controladores, incluindo impressoras HP</li>
+                  <li>Reposição da impressora predefinida</li>
+                  <li>Configuração da impressão a cores</li>
+                  <li>Apoio directo aos utilizadores na impressão</li>
+                </ul>
+                <h3>Tecnologias e equipamentos</h3>
+                <p>Impressoras em rede (incluindo HP), controladores de impressão, computadores de secretária e rede local.</p>
               </div>
-
-              <p>
-                Impedit ipsum quae et aliquid doloribus et voluptatem quasi. Perspiciatis occaecati earum et magnam animi. Quibusdam non qui ea vitae suscipit vitae sunt. Repudiandae incidunt cumque minus deserunt assumenda tempore. Delectus voluptas necessitatibus est.
-              </p>
-
-              <p>
-                Sunt voluptatum sapiente facilis quo odio aut ipsum repellat debitis. Molestiae et autem libero. Explicabo et quod necessitatibus similique quis dolor eum. Numquam eaque praesentium rem et qui nesciunt.
-              </p>
-
             </div>
-          </div>
 
-          <div class="col-lg-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="portfolio-info">
-              <h3>Project information</h3>
-              <ul>
-                <li><strong>Category</strong> Web design</li>
-                <li><strong>Client</strong> ASU Company</li>
-                <li><strong>Project date</strong> 01 March, 2020</li>
-                <li><strong>Project URL</strong> <a href="#">www.example.com</a></li>
-                <li><a href="#" class="btn-visit align-self-start">Visit Website</a></li>
-              </ul>
+            <div class="col-lg-3">
+              <div class="portfolio-info">
+                <h3>Informação</h3>
+                <ul>
+                  <li><strong>Entidade</strong> Netdata &amp; Service Lda.</li>
+                  <li><strong>Período</strong> Outubro de 2025</li>
+                  <li><strong>Competências demonstradas</strong> Diagnóstico, Redes, Drivers, Apoio a utilizadores</li>
+                  <li><a href="index.html#contact" class="btn-visit align-self-start">Contactar</a></li>
+                </ul>
+              </div>
             </div>
-          </div>
 
-        </div>
+          </div>
+        </article>
+
+        <article class="detail-panel" id="servidores" data-title="Montagem e configuração de servidores">
+          <div class="row justify-content-between gy-4">
+
+            <div class="col-lg-8">
+              <div class="portfolio-description">
+                <h2>Montagem e configuração de servidores</h2>
+                <h3>Contexto</h3>
+                <p>A montagem e a configuração de servidores fazem parte das minhas funções como Técnico Informático na Netdata &amp; Service Lda.</p>
+                <h3>Objectivo</h3>
+                <p>Deixar os servidores montados e configurados para utilização.</p>
+                <h3>Procedimentos realizados</h3>
+                <ul>
+                  <li>Montagem de servidores</li>
+                  <li>Configuração de servidores</li>
+                </ul>
+                <h3>Tecnologias e equipamentos</h3>
+                <p>Servidores e respectivos componentes.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="portfolio-info">
+                <h3>Informação</h3>
+                <ul>
+                  <li><strong>Entidade</strong> Netdata &amp; Service Lda.</li>
+                  <li><strong>Período</strong> Desde Junho de 2025</li>
+                  <li><strong>Competências demonstradas</strong> Servidores, Hardware, Configuração</li>
+                  <li><a href="index.html#contact" class="btn-visit align-self-start">Contactar</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <article class="detail-panel" id="redes" data-title="Redes de computadores: montagem e reestruturação">
+          <div class="row justify-content-between gy-4">
+
+            <div class="col-lg-8">
+              <div class="portfolio-description">
+                <h2>Redes de computadores: montagem e reestruturação</h2>
+                <h3>Contexto</h3>
+                <p>O trabalho com redes de computadores faz parte das minhas funções na Netdata &amp; Service Lda.</p>
+                <h3>Objectivo</h3>
+                <p>Assegurar a ligação entre computadores e equipamentos partilhados.</p>
+                <h3>Procedimentos realizados</h3>
+                <ul>
+                  <li>Montagem de redes de computadores</li>
+                  <li>Reestruturação de redes existentes</li>
+                  <li>Manutenção de redes</li>
+                </ul>
+                <h3>Tecnologias e equipamentos</h3>
+                <p>Redes locais de computadores e equipamentos ligados em rede.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="portfolio-info">
+                <h3>Informação</h3>
+                <ul>
+                  <li><strong>Entidade</strong> Netdata &amp; Service Lda.</li>
+                  <li><strong>Período</strong> Desde Junho de 2025</li>
+                  <li><strong>Competências demonstradas</strong> Redes, Infra-estrutura, Manutenção</li>
+                  <li><a href="index.html#contact" class="btn-visit align-self-start">Contactar</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <article class="detail-panel" id="postos" data-title="Configuração de postos de trabalho">
+          <div class="row justify-content-between gy-4">
+
+            <div class="col-lg-8">
+              <div class="portfolio-description">
+                <h2>Configuração de postos de trabalho</h2>
+                <h3>Contexto</h3>
+                <p>Apoio aos utilizadores de computadores de escritório, com base no registo de actividades de Outubro de 2025.</p>
+                <h3>Objectivo</h3>
+                <p>Deixar cada computador com os programas e as configurações necessários ao trabalho do utilizador.</p>
+                <h3>Procedimentos realizados</h3>
+                <ul>
+                  <li>Instalação e remoção de programas</li>
+                  <li>Instalação de controladores</li>
+                  <li>Início da instalação do antivírus Sophos</li>
+                  <li>Redefinição do esquema de teclado</li>
+                  <li>Recuperação de uma conta de email Google</li>
+                  <li>Levantamento dos equipamentos informáticos para inventário</li>
+                </ul>
+                <h3>Tecnologias e equipamentos</h3>
+                <p>Computadores de secretária, antivírus Sophos, controladores e aplicações de escritório.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="portfolio-info">
+                <h3>Informação</h3>
+                <ul>
+                  <li><strong>Entidade</strong> Netdata &amp; Service Lda.</li>
+                  <li><strong>Período</strong> Outubro de 2025</li>
+                  <li><strong>Competências demonstradas</strong> Instalação de software, Antivírus, Drivers, Inventário</li>
+                  <li><a href="index.html#contact" class="btn-visit align-self-start">Contactar</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <article class="detail-panel" id="conferencias" data-title="Apoio técnico a conferências">
+          <div class="row justify-content-between gy-4">
+
+            <div class="col-lg-8">
+              <div class="portfolio-description">
+                <h2>Apoio técnico a conferências</h2>
+                <h3>Contexto</h3>
+                <p>Preparação e acompanhamento de conferências em sala e de reuniões à distância, em Outubro de 2025.</p>
+                <h3>Objectivo</h3>
+                <p>Permitir que as sessões decorressem com o equipamento e as ligações preparados.</p>
+                <h3>Procedimentos realizados</h3>
+                <ul>
+                  <li>Organização da sala de conferências</li>
+                  <li>Apoio no uso dos equipamentos durante as sessões</li>
+                  <li>Criação de reuniões no Google Meet e no Zoom</li>
+                  <li>Realocação e instalação dos equipamentos após a utilização</li>
+                </ul>
+                <h3>Tecnologias e equipamentos</h3>
+                <p>Google Meet, Zoom e equipamentos de sala de conferências.</p>
+                <h3>Resultado</h3>
+                <p>Entre as sessões acompanhadas está uma conferência com mais de 50 participantes.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="portfolio-info">
+                <h3>Informação</h3>
+                <ul>
+                  <li><strong>Entidade</strong> Netdata &amp; Service Lda.</li>
+                  <li><strong>Período</strong> Outubro de 2025</li>
+                  <li><strong>Competências demonstradas</strong> Google Meet, Zoom, Apoio a utilizadores</li>
+                  <li><a href="index.html#contact" class="btn-visit align-self-start">Contactar</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <article class="detail-panel" id="manutencao" data-title="Manutenção de equipamento informático">
+          <div class="row justify-content-between gy-4">
+
+            <div class="col-lg-8">
+              <div class="portfolio-description">
+                <h2>Manutenção de equipamento informático</h2>
+                <h3>Contexto</h3>
+                <p>A manutenção de equipamento informático faz parte das minhas funções na Netdata &amp; Service Lda.</p>
+                <h3>Objectivo</h3>
+                <p>Manter os equipamentos em condições de utilização.</p>
+                <h3>Procedimentos realizados</h3>
+                <ul>
+                  <li>Diagnóstico de problemas técnicos</li>
+                  <li>Manutenção de equipamento informático</li>
+                  <li>Assistência técnica a clientes</li>
+                </ul>
+                <h3>Tecnologias e equipamentos</h3>
+                <p>Computadores, servidores e impressoras.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="portfolio-info">
+                <h3>Informação</h3>
+                <ul>
+                  <li><strong>Entidade</strong> Netdata &amp; Service Lda.</li>
+                  <li><strong>Período</strong> Desde Junho de 2025</li>
+                  <li><strong>Competências demonstradas</strong> Hardware, Diagnóstico, Assistência técnica</li>
+                  <li><a href="index.html#contact" class="btn-visit align-self-start">Contactar</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <article class="detail-panel" id="ifapa" data-title="Suporte técnico e infra-estrutura no IFAPA">
+          <div class="row justify-content-between gy-4">
+
+            <div class="col-lg-8">
+              <div class="portfolio-description">
+                <h2>Suporte técnico e infra-estrutura no IFAPA</h2>
+                <h3>Contexto</h3>
+                <p>Trabalhei como Técnico de Suporte Informático no Instituto de Formação em Administração Pública e Autárquica (IFAPA), de Setembro de 2024 a Fevereiro de 2025.</p>
+                <h3>Objectivo</h3>
+                <p>Contribuir para a segurança e a eficiência dos sistemas de TI da instituição.</p>
+                <h3>Procedimentos realizados</h3>
+                <ul>
+                  <li>Suporte técnico informático</li>
+                  <li>Implantação e melhoria da infra-estrutura de TI</li>
+                  <li>Activação de software e correcção de problemas de licenciamento</li>
+                </ul>
+                <h3>Tecnologias e equipamentos</h3>
+                <p>Computadores, software licenciado e infra-estrutura de TI da instituição.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="portfolio-info">
+                <h3>Informação</h3>
+                <ul>
+                  <li><strong>Entidade</strong> IFAPA</li>
+                  <li><strong>Período</strong> Setembro de 2024 a Fevereiro de 2025</li>
+                  <li><strong>Competências demonstradas</strong> Suporte técnico, Infra-estrutura de TI, Licenciamento</li>
+                  <li><a href="index.html#contact" class="btn-visit align-self-start">Contactar</a></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <nav class="detail-links" aria-label="Intervenções">
+          <h3>Outras intervenções</h3>
+          <div>
+            <a href="portfolio-details.html?caso=impressoras">Impressoras em rede: configuração e resolução de falhas</a>
+            <a href="portfolio-details.html?caso=servidores">Montagem e configuração de servidores</a>
+            <a href="portfolio-details.html?caso=redes">Redes de computadores: montagem e reestruturação</a>
+            <a href="portfolio-details.html?caso=postos">Configuração de postos de trabalho</a>
+            <a href="portfolio-details.html?caso=conferencias">Apoio técnico a conferências</a>
+            <a href="portfolio-details.html?caso=manutencao">Manutenção de equipamento informático</a>
+            <a href="portfolio-details.html?caso=ifapa">Suporte técnico e infra-estrutura no IFAPA</a>
+          </div>
+        </nav>
 
       </div>
 
@@ -203,34 +395,28 @@
 
     <div class="container">
       <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">DevFolio</strong> <span>All Rights Reserved</span></p>
+        <p>© <strong class="px-1 sitename">Tomás Armindo Bonate</strong> <span>Todos os direitos reservados</span></p>
       </div>
       <div class="social-links d-flex justify-content-center">
-        <a href=""><i class="bi bi-twitter-x"></i></a>
-        <a href=""><i class="bi bi-facebook"></i></a>
-        <a href=""><i class="bi bi-instagram"></i></a>
-        <a href=""><i class="bi bi-linkedin"></i></a>
+        <a href="https://github.com/TomasBonate" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        <a href="tel:+258865262131" aria-label="Telefone"><i class="bi bi-telephone"></i></a>
       </div>
       <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+        <!-- A licença gratuita do template exige que esta ligação se mantenha: https://bootstrapmade.com/license/ -->
+        Design de <a href="https://bootstrapmade.com/">BootstrapMade</a>
       </div>
     </div>
 
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" id="scroll-top" aria-label="Voltar ao topo" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   <!-- Preloader -->
   <div id="preloader"></div>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>

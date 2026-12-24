@@ -665,36 +665,82 @@ section,
 # Hero Section
 --------------------------------------------------------------*/
 .hero {
+  --tile-gap: 12px;
   width: 100%;
   min-height: calc(100vh - 92px);
   position: relative;
-  padding: 60px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: var(--tile-gap);
+  display: grid;
+  gap: var(--tile-gap);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: minmax(110px, 1fr) auto minmax(110px, 1fr) minmax(90px, 0.8fr);
 }
 
-.hero img {
+/* O texto tem uma célula própria: os mosaicos rodeiam-no, sem o cobrir */
+.hero .container {
+  grid-area: 2 / 1 / 3 / -1;
+  max-width: 100%;
+  padding: 30px 12px;
+}
+
+.hero .hero-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #12263f, #0a111b);
+}
+
+.hero .hero-tile img {
   position: absolute;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: 1;
+  filter: saturate(0.65);
+  transition: transform 0.6s ease;
 }
 
-.hero:before {
+.hero .hero-tile::after {
   content: "";
-  background: color-mix(in srgb, var(--background-color), transparent 30%);
   position: absolute;
   inset: 0;
-  z-index: 2;
+  background: linear-gradient(135deg, rgba(0, 98, 209, 0.3), rgba(6, 6, 6, 0.45));
 }
 
-.hero .container {
-  position: relative;
-  z-index: 3;
+/* Telemóvel e tablet: mosaicos acima e abaixo do texto */
+.hero .tile-centro-dados { grid-area: 1 / 1 / 2 / 3; }
+.hero .tile-painel-rede { grid-area: 1 / 3 / 2 / 7; }
+.hero .tile-switch { grid-area: 3 / 1 / 4 / 5; }
+.hero .tile-servidor { grid-area: 3 / 5 / 4 / 7; }
+.hero .tile-fibra-optica { grid-area: 4 / 1 / 5 / 3; }
+.hero .tile-posto-trabalho { grid-area: 4 / 3 / 5 / 7; }
+.hero .tile-reparacao,
+.hero .tile-placa-electronica { display: none; }
+
+/* Computador: moldura assimétrica à volta do texto */
+@media (min-width: 992px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) repeat(4, minmax(0, 225px)) minmax(0, 1fr);
+    grid-template-rows: minmax(110px, 1fr) auto auto minmax(110px, 1fr);
+  }
+
+  .hero .container { grid-area: 2 / 2 / 4 / 6; }
+  .hero .tile-centro-dados { grid-area: 1 / 1 / 3 / 2; }
+  .hero .tile-reparacao { grid-area: 3 / 1 / 5 / 2; }
+  .hero .tile-painel-rede { grid-area: 1 / 2 / 2 / 5; }
+  .hero .tile-placa-electronica { grid-area: 1 / 5 / 2 / 6; }
+  .hero .tile-fibra-optica { grid-area: 4 / 2 / 5 / 3; }
+  .hero .tile-switch { grid-area: 4 / 3 / 5 / 6; }
+  .hero .tile-servidor { grid-area: 1 / 6 / 2 / 7; }
+  .hero .tile-posto-trabalho { grid-area: 2 / 6 / 5 / 7; }
+  .hero .tile-reparacao,
+  .hero .tile-placa-electronica { display: block; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero .hero-tile:hover img {
+    transform: scale(1.06);
+  }
 }
 
 .hero h2 {
@@ -730,6 +776,14 @@ section,
   background-color: var(--surface-color);
   box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
   padding: 30px;
+}
+
+/* Mantém a proporção da fotografia anterior; o recorte preserva o rosto */
+.about .profile-img {
+  width: 100%;
+  aspect-ratio: 1430 / 1547;
+  object-fit: cover;
+  object-position: 50% 45%;
 }
 
 .about .skills-content h5 {
@@ -1622,8 +1676,183 @@ section,
 }
 
 /*--------------------------------------------------------------
-# Starter Section Section
+# Adaptações do portefólio
 --------------------------------------------------------------*/
-.starter-section {
-  /* Add your styles here */
+.hero .hero-lead {
+  max-width: 760px;
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.hero .hero-areas {
+  min-height: 32px;
+  margin-top: 15px;
+  font-size: 20px;
+}
+
+@media (max-width: 768px) {
+  .hero .hero-lead,
+  .hero .hero-areas {
+    font-size: 16px;
+  }
+}
+
+.about .skill-group {
+  margin-top: 20px;
+}
+
+.about .skill-group .skill {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-family: var(--heading-font);
+}
+
+.about .skill-group .val {
+  flex-shrink: 0;
+  color: #0062d1;
+  font-size: 14px;
+  font-style: normal;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 4px 10px;
+  font-size: 13px;
+  background: color-mix(in srgb, var(--accent-color), transparent 90%);
+}
+
+.btn-link-accent {
+  display: inline-block;
+  margin: 12px 15px 0 0;
+  color: #0062d1;
+  font-weight: 500;
+}
+
+.portfolio .portfolio-card {
+  background-color: var(--surface-color);
+  box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+.portfolio .portfolio-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  overflow: hidden;
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  font-size: 56px;
+}
+
+.portfolio .portfolio-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio .portfolio-body {
+  padding: 20px;
+  font-size: 15px;
+}
+
+.portfolio .portfolio-body h4 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.portfolio .portfolio-body p {
+  margin-bottom: 10px;
+}
+
+.portfolio .portfolio-body .portfolio-meta {
+  font-size: 14px;
+  color: #0062d1;
+}
+
+.pricing .pricing-item {
+  gap: 15px;
+}
+
+.pricing .pricing-item p {
+  margin: 5px 0 0 0;
+  font-size: 14px;
+}
+
+.pricing .pricing-item h4 {
+  flex-shrink: 0;
+}
+
+.testimonials .percurso-title {
+  margin-bottom: 40px;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.testimonials .testimonial-item .testimonial-icon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.testimonials .testimonial-item h4 {
+  color: var(--default-color);
+  line-height: 1.5;
+}
+
+/* Fundo mais opaco para garantir a leitura do texto */
+.testimonials:before,
+.stats:before {
+  background: color-mix(in srgb, #0062d1, transparent 12%);
+}
+
+.stats .stats-item p {
+  color: var(--default-color);
+}
+
+.contact .php-email-form .sent-message {
+  display: none;
+  margin-bottom: 24px;
+  padding: 15px;
+  color: #ffffff;
+  background: #047a4b;
+  text-align: center;
+}
+
+.portfolio-details .portfolio-description h3 {
+  margin-top: 25px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.detail-links {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+}
+
+.detail-links h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.detail-links div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 25px;
+}
+
+.detail-links a.active {
+  display: none;
 }

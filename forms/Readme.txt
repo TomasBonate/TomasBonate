@@ -1,2 +1,3 @@
-Fully working PHP/AJAX contact form script is available in the pro version of the template.
-You can buy it from: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
+O formulário de contacto não usa o ficheiro contact.php.
+O GitHub Pages não executa PHP, por isso o formulário abre o programa de email
+do visitante com a mensagem preenchida (ver assets/js/main.js).

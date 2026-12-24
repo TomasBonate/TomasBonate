@@ -163,6 +163,8 @@
         filter: filter,
         sortBy: sort
       });
+      // As fontes alteram a altura dos cartões
+      document.fonts.ready.then(() => initIsotope.layout());
     });
 
     isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
@@ -247,5 +249,43 @@
   }
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
+
+  /**
+   * Páginas de detalhe: mostra apenas o painel indicado no endereço (?caso=... ou ?area=...)
+   */
+  document.querySelectorAll('[data-panels]').forEach(container => {
+    const param = container.getAttribute('data-panels');
+    const panels = [...container.querySelectorAll('.detail-panel')];
+    const id = new URLSearchParams(window.location.search).get(param);
+    const current = panels.find(panel => panel.id === id) || panels[0];
+
+    panels.forEach(panel => panel.hidden = panel !== current);
+
+    const title = current.getAttribute('data-title');
+    document.querySelector('.breadcrumbs .current').textContent = title;
+    document.title = title + ' | Tomás Armindo Bonate';
+
+    container.querySelectorAll('.services-list a, .detail-links a').forEach(link => {
+      if (new URL(link.href).searchParams.get(param) === current.id) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+  });
+
+  /**
+   * Formulário de contacto: abre o programa de email do visitante com a mensagem preenchida.
+   * O alojamento é estático (GitHub Pages) e não executa PHP.
+   * O destinatário lê-se do atributo data-destinatario do formulário; vazio, é o visitante a indicá-lo.
+   */
+  document.querySelectorAll('form[data-destinatario]').forEach(form => {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
+      window.location.href = `mailto:${form.dataset.destinatario}?subject=${encodeURIComponent(data.get('subject'))}&body=${encodeURIComponent(body)}`;
+      form.querySelector('.sent-message').style.display = 'block';
+    });
+  });
 
 })();
